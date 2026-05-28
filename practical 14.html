@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkbox Quiz</title>
+</head>
+<body>
+  <h2>Simple Checkbox Quiz</h2>
+
+  <div id="quiz-container">
+    <p id="question"></p>
+
+    <div id="options"></div>
+
+    <button onclick="submitAnswer()">Submit</button>
+
+    <p id="result"></p>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "What does HTML stand for?",
+        options: ["HyperText Markup Language", "Home Tool Markup Language", "Hyperlinks and Text Markup Language", "HighText Machine Language"],
+        answer: 0
+      },
+      {
+        question: "Which language is used for styling web pages?",
+        options: ["HTML", "CSS", "Python", "C++"],
+        answer: 1
+      },
+      {
+        question: "Which tag is used to create a hyperlink?",
+        options: ["<a>", "<link>", "<href>", "<h>"],
+        answer: 0
+      }
+    ];
+
+    let currentQuestion = 0;
+
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      document.getElementById("question").innerText = q.question;
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+      q.options.forEach((opt, index) => {
+        optionsDiv.innerHTML += `
+          <label>
+            <input type="checkbox" name="option" value="${index}"> ${opt}
+          </label><br>
+        `;
+      });
+      document.getElementById("result").innerText = "";
+    }
+
+    function submitAnswer() {
+      const selected = document.querySelector('input[name="option"]:checked');
+      if (!selected) {
+        document.getElementById("result").innerText = "⚠️ Please select an option!";
+        return;
+      }
+
+      const answer = parseInt(selected.value);
+      const q = quizData[currentQuestion];
+      if (answer === q.answer) {
+        document.getElementById("result").innerText = "✅ Correct!";
+      } else {
+        document.getElementById("result").innerText = "❌ Wrong!";
+      }
+
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        setTimeout(loadQuestion, 1000);
+      } else {
+        setTimeout(() => {
+          document.getElementById("quiz-container").innerHTML = "<h3>🎉 Quiz Completed!</h3>";
+        }, 1000);
+      }
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
